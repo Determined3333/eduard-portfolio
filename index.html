@@ -1,0 +1,10 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#11120f"/><meta name="description" content="Эдуард Шахсенов — Fullstack-разработчик. Сайты и веб-приложения под ключ."/><title>Эдуард Шахсенов — Fullstack-разработчик</title></head><body><div id="root"></div><script>
+  const params = new URLSearchParams(location.search);
+  const route = params.get("p");
+  const query = params.get("q");
+  if (route) {
+    const onGitHubPages = location.hostname.endsWith(".github.io");
+    const base = onGitHubPages ? location.pathname.replace(/\/$/, "") : "";
+    history.replaceState(null, "", base + route + (query ? query.replace(/^\?/, "?") : ""));
+  }
+</script><script type="module" src="/src/main.jsx"></script></body></html>

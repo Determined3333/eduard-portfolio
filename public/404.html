@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      const path = location.pathname;
+      const query = location.search;
+      const onGitHubPages = location.hostname.endsWith(".github.io");
+      const parts = path.split("/").filter(Boolean);
+      const repositoryName = onGitHubPages ? parts[0] : "";
+      const route = onGitHubPages
+        ? "/" + parts.slice(1).join("/")
+        : path;
+      const prefix = onGitHubPages ? "/" + repositoryName : "";
+      location.replace(
+        prefix + "/?p=" +
+        encodeURIComponent(route) +
+        "&q=" +
+        encodeURIComponent(query)
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
