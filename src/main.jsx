@@ -10,6 +10,10 @@ import {
   Menu,
   X,
   ShieldCheck,
+  ArrowDownRight,
+  ArrowUp,
+  Asterisk,
+  ArrowRight,
 } from "lucide-react";
 import "./style.css";
 const TG = "https://t.me/determined3",
@@ -93,6 +97,20 @@ const projects = [
     "",
   ],
 ];
+function scrollToSection(id) {
+  return (event) => {
+    event?.preventDefault();
+
+    const target = document.getElementById(id);
+    if (target) {
+      window.history.pushState(null, "", `#${id}`);
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    window.location.href = `${import.meta.env.BASE_URL}#${id}`;
+  };
+}
 function Header() {
   const [open, setOpen] = React.useState(false);
   return (
@@ -109,16 +127,16 @@ function Header() {
           {open ? <X /> : <Menu />}
         </button>
         <nav className={open ? "links show" : "links"}>
-          <a href="/#services" onClick={() => setOpen(false)}>
+          <a href="#services" onClick={(event) => { setOpen(false); scrollToSection("services")(event); }}>
             Услуги
           </a>
-          <a href="/#projects" onClick={() => setOpen(false)}>
+          <a href="#projects" onClick={(event) => { setOpen(false); scrollToSection("projects")(event); }}>
             Проекты
           </a>
-          <a href="/#about" onClick={() => setOpen(false)}>
+          <a href="#about" onClick={(event) => { setOpen(false); scrollToSection("about")(event); }}>
             Обо мне
           </a>
-          <a href="/#contact" onClick={() => setOpen(false)}>
+          <a href="#contact" onClick={(event) => { setOpen(false); scrollToSection("contact")(event); }}>
             Контакты
           </a>
           <a className="navbtn" href={TG} target="_blank" rel="noreferrer">
@@ -142,10 +160,10 @@ function Footer() {
             <br />
             для бизнеса и людей.
           </p>
-          <a href="#top">
+          <a href="#top" onClick={scrollToSection("top")}>
             <span>Наверх</span>
             <span className="backtop-arrow" aria-hidden="true">
-              ↑
+              <ArrowUp size={16} strokeWidth={2} />
             </span>
           </a>
         </div>
@@ -198,8 +216,8 @@ function Home() {
                 >
                   Обсудить проект <ArrowUpRight size={18} />
                 </a>
-                <a className="plain" href="#projects">
-                  Смотреть работы ↘
+                <a className="plain" href="#projects" onClick={scrollToSection("projects")}>
+                  Смотреть работы <ArrowDownRight size={17} strokeWidth={2} aria-hidden="true" />
                 </a>
               </div>
               <div className="meta">
@@ -212,7 +230,11 @@ function Home() {
               <div className="gridbg" />
               <div className="code">
                 <div className="codehead">
-                  <b>● ● ●</b>
+                  <b className="window-dots" aria-label="Окно редактора">
+                    <i />
+                    <i />
+                    <i />
+                  </b>
                   <small>developer.js</small>
                 </div>
                 <pre>
@@ -225,22 +247,28 @@ function Home() {
                   {"}"};
                 </pre>
                 <div className="status">
-                  ● ready_to_build<span>_</span>
+                  <span className="status-dot" aria-hidden="true" /> ready_to_build<span>_</span>
                 </div>
               </div>
               <label className="tag t1">React / Laravel</label>
-              <label className="tag t2">Pixel perfect ✳</label>
+              <label className="tag t2">Pixel perfect <Asterisk size={12} aria-hidden="true" /></label>
             </div>
           </div>
         </section>
         <div className="ticker" aria-label="Технологии">
           <div className="ticker-track">
-            <span>
-              REACT　✳　TILDA　✳　1С-БИТРИКС　✳　WORDPRESS　✳　WOOCOMMERCE　✳　LARAVEL　✳　PHP　✳　API　✳　
-            </span>
-            <span aria-hidden="true">
-              REACT　✳　TILDA　✳　1С-БИТРИКС　✳　WORDPRESS　✳　WOOCOMMERCE　✳　LARAVEL　✳　PHP　✳　API　✳　
-            </span>
+            {[0, 1].map((copy) => (
+              <span key={copy} aria-hidden={copy === 1 ? "true" : undefined}>
+                {["REACT", "TILDA", "1С-БИТРИКС", "WORDPRESS", "WOOCOMMERCE", "LARAVEL", "PHP", "API"].map(
+                  (item) => (
+                    <span className="ticker-item" key={item}>
+                      {item}
+                      <Asterisk className="ticker-star" size={11} strokeWidth={2.5} aria-hidden="true" />
+                    </span>
+                  ),
+                )}
+              </span>
+            ))}
           </div>
         </div>
         <section className="section" id="services">
@@ -363,7 +391,7 @@ function Home() {
                           }
                         </b>
                         <small>
-                          WEB DEVELOPMENT <span>↗</span>
+                          WEB DEVELOPMENT <ArrowUpRight size={12} aria-hidden="true" />
                         </small>
                       </>
                     )}
@@ -423,7 +451,7 @@ function Home() {
                   <small>заказов</small>
                 </div>
                 <div>
-                  <b>0→1</b>
+                  <b className="stat-arrow">0 <ArrowRight size={24} strokeWidth={2} aria-hidden="true" /> 1</b>
                   <small>от идеи до запуска</small>
                 </div>
               </div>

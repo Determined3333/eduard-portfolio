@@ -54,3 +54,35 @@
 .preview:has(.project-media){padding:0;background:#0c0d0b}
 .project-media{object-fit:contain;object-position:center;width:100%;height:100%;background:#0c0d0b}
 .project-media[poster]{object-fit:contain}
+
+/* Consistent SVG-based decorative icons and mobile ticker/platform layout. */
+.window-dots{display:inline-flex;align-items:center;gap:6px}
+.window-dots i{width:7px;height:7px;border-radius:50%;background:#777}
+.window-dots i:first-child{background:#d88979}
+.window-dots i:nth-child(2){background:#d7c66a}
+.window-dots i:last-child{background:#91b56f}
+.status-dot{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--lime)}
+.plain{display:inline-flex;align-items:center;gap:6px}
+.tag.t2{display:inline-flex;align-items:center;gap:5px}
+.stat-arrow{display:flex;align-items:center;gap:6px}
+.ticker-track{display:flex;justify-content:center}
+.ticker-track>span{display:flex;align-items:center;width:max-content}
+.ticker-track>span+span{display:none}
+.ticker-item{display:inline-flex;align-items:center;gap:18px;margin-right:18px;white-space:nowrap}
+.ticker-star{flex:none}
+
+@media(max-width:650px){
+  .ticker{justify-content:flex-start;text-align:left;padding:0 12px}
+  .ticker-track{justify-content:flex-start;width:max-content;animation:ticker-scroll 18s linear infinite}
+  .ticker-track>span{display:flex;flex:none}
+  .ticker-track>span+span{display:flex}
+  .ticker-item{gap:14px;margin-right:14px}
+  @keyframes ticker-scroll{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+  .platforms{justify-content:center;text-align:center}
+  .platforms b{min-width:calc(50% - 18px);text-align:center}
+  .foot-top>a:last-child .backtop-arrow{width:16px;height:16px}
+  .actions .plain{min-height:44px}
+}
