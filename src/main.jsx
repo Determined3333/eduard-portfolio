@@ -259,7 +259,7 @@ function Home() {
           <div className="ticker-track">
             {[0, 1].map((copy) => (
               <span key={copy} aria-hidden={copy === 1 ? "true" : undefined}>
-                {["REACT", "TILDA", "1С-БИТРИКС", "WORDPRESS", "WOOCOMMERCE", "LARAVEL", "PHP", "API"].map(
+                {["ЛЕНДИНГИ", "САЙТ-ВИЗИТКИ", "КОРПОРАТИВНЫЕ САЙТЫ", "ИНТЕРНЕТ-МАГАЗИНЫ", "WORDPRESS САЙТЫ", "TILDA САЙТЫ"].map(
                   (item) => (
                     <span className="ticker-item" key={item}>
                       {item}
