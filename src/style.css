@@ -61,9 +61,11 @@
 .ticker-track>span+span{display:none}
 .ticker-item{display:inline-flex;align-items:center;gap:14px;margin-right:14px;white-space:nowrap}
 .ticker-star{flex:none}
+.ticker-track .ticker-item{display:inline-flex;align-items:center}
+.ticker-track>span{gap:0}
 
 @media(max-width:650px){
-  .ticker{justify-content:flex-start;text-align:left;padding:0 12px}
+  .ticker{justify-content:flex-start;text-align:left;padding:0 10px;font-size:14px}
   .ticker-track{display:flex;justify-content:flex-start;width:max-content;animation:ticker-scroll 18s linear infinite}
   .ticker-track>span{display:flex;flex:none}
   .ticker-track>span+span{display:flex}
