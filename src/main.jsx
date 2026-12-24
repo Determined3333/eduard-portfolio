@@ -118,9 +118,12 @@ function Header() {
       <div className="container nav">
         <Link to="/" className="logo" onClick={() => setOpen(false)}>
           ED<span>.</span>
-          <span className="logo-snow" aria-hidden="true">
-            <Asterisk size={13} strokeWidth={2.2} />
-          </span>
+          <img
+            className="logo-christmas"
+            src={`${import.meta.env.BASE_URL}images/christmas-tree.png`}
+            alt=""
+            aria-hidden="true"
+          />
         </Link>
         <button
           className="menu"
@@ -147,6 +150,12 @@ function Header() {
           </a>
         </nav>
       </div>
+      <img
+        className="header-garland"
+        src={`${import.meta.env.BASE_URL}images/header-garland.png`}
+        alt=""
+        aria-hidden="true"
+      />
     </header>
   );
 }
@@ -157,9 +166,12 @@ function Footer() {
         <div className="foot-top">
           <Link to="/" className="logo">
             ED<span>.</span>
-            <span className="logo-snow" aria-hidden="true">
-              <Asterisk size={13} strokeWidth={2.2} />
-            </span>
+            <img
+              className="logo-christmas"
+              src={`${import.meta.env.BASE_URL}images/christmas-tree.png`}
+              alt=""
+              aria-hidden="true"
+            />
           </Link>
           <p>
             Разрабатываю цифровые решения
