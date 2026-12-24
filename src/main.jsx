@@ -151,34 +151,27 @@ function Header() {
         </nav>
       </div>
       <div className="header-garland" aria-hidden="true">
-        <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <svg viewBox="0 0 1200 70" preserveAspectRatio="none">
           <path
             className="garland-wire"
-            d="M0 10 C160 10 180 29 330 29 C500 29 510 8 660 8 C820 8 840 27 1000 27 C1080 27 1140 12 1200 12"
+            d="M-20 9 C95 9 140 24 250 24 C365 24 410 8 510 8 C625 8 665 31 780 31 C895 31 935 10 1045 12 C1120 13 1170 24 1220 24"
           />
           {[
-            [90, 17, "#d7ff62"],
-            [175, 23, "#ff6b68"],
-            [260, 29, "#69a9ff"],
-            [345, 29, "#ffd166"],
-            [430, 23, "#bd79ff"],
-            [515, 14, "#70e1a1"],
-            [600, 8, "#ff7ab8"],
-            [685, 9, "#ffd166"],
-            [770, 16, "#69a9ff"],
-            [855, 24, "#d7ff62"],
-            [940, 28, "#ff6b68"],
-            [1025, 21, "#bd79ff"],
-            [1110, 14, "#70e1a1"],
-          ].map(([x, y, color], index) => (
+            [55, 11], [110, 16], [165, 21], [220, 24], [275, 21],
+            [330, 16], [385, 12], [440, 8], [495, 8], [550, 12],
+            [605, 20], [660, 27], [715, 31], [770, 31], [825, 27],
+            [880, 20], [935, 13], [990, 12], [1045, 12], [1100, 16],
+            [1155, 20],
+          ].map(([x, y], index) => (
             <g
               className="garland-bulb"
               style={{ "--bulb-delay": `${index * -0.13}s` }}
               key={x}
             >
-              <line className="bulb-cap" x1={x} y1={y - 7} x2={x} y2={y} />
-              <circle className="bulb-glow" cx={x} cy={y + 4} r="12" fill={color} />
-              <circle className="bulb-core" cx={x} cy={y + 4} r="6" fill={color} />
+              <line className="bulb-wire" x1={x} y1={y - 5} x2={x} y2={y + 3} />
+              <rect className="bulb-cap" x={x - 3} y={y + 1} width="6" height="5" rx="2" />
+              <circle className="bulb-glow" cx={x} cy={y + 12} r="13" />
+              <ellipse className="bulb-core" cx={x} cy={y + 11} rx="5" ry="8" />
             </g>
           ))}
         </svg>
