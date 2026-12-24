@@ -164,13 +164,20 @@ function Header() {
             d="M0 8 C35 4 65 12 98 7 C145 1 190 10 228 6 C275 1 318 11 360 7 C405 2 445 10 490 6 C538 1 580 10 622 7 C670 2 712 12 755 7 C805 1 845 10 890 6 C938 1 980 11 1022 7 C1070 2 1112 12 1155 7 C1200 2 1244 10 1288 6 C1350 0 1398 9 1440 5 L1440 0 L0 0 Z"
             fill="url(#winter-snow)"
           />
-          <g className="winter-branch" transform="translate(58 22) rotate(-8)">
-            <path d="M0 5 C28 1 48 -3 76 -15" />
+          <g className="winter-ornaments">
             {[
-              [12, 3, -19], [22, 1, 18], [34, -1, -20],
-              [46, -4, 19], [58, -7, -21], [69, -11, 16],
-            ].map(([x, y, needle]) => (
-              <path d={`M${x} ${y} l${needle * 0.45} ${needle < 0 ? -12 : -10}`} key={x} />
+              [118, 19, 7, "#d9f2ff"], [188, 13, 5, "#fff0a8"],
+              [282, 19, 6, "#ffb7c5"], [394, 12, 5, "#d9f2ff"],
+              [506, 16, 7, "#ffd36a"], [618, 13, 5, "#d9f2ff"],
+              [742, 18, 6, "#e6b9ff"], [864, 15, 5, "#fff0a8"],
+              [986, 18, 7, "#d9f2ff"], [1110, 14, 5, "#ffb7c5"],
+              [1234, 17, 6, "#ffd36a"], [1348, 12, 5, "#d9f2ff"],
+            ].map(([x, y, r, color]) => (
+              <g key={x}>
+                <line x1={x} y1="-3" x2={x} y2={y - r} />
+                <circle cx={x} cy={y} r={r} fill={color} />
+                <circle cx={x - r * 0.28} cy={y - r * 0.25} r={r * 0.22} fill="#fff" opacity=".72" />
+              </g>
             ))}
           </g>
         </svg>
@@ -181,6 +188,32 @@ function Header() {
 function Footer() {
   return (
     <footer>
+      <div className="footer-winter" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="footer-snow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#f8fdff" />
+              <stop offset="60%" stopColor="#dff2ff" />
+              <stop offset="100%" stopColor="#91bddf" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 20 C75 12 125 25 205 17 C300 8 365 24 448 16 C540 7 610 25 700 15 C790 7 860 24 952 16 C1050 7 1125 25 1210 16 C1300 8 1370 22 1440 14 L1440 70 L0 70 Z"
+            fill="url(#footer-snow)"
+          />
+          <path
+            d="M0 20 C75 12 125 25 205 17 C300 8 365 24 448 16 C540 7 610 25 700 15 C790 7 860 24 952 16 C1050 7 1125 25 1210 16 C1300 8 1370 22 1440 14"
+            fill="none"
+            stroke="#c4e4f7"
+            strokeWidth="2"
+          />
+        </svg>
+        <img
+          className="footer-tree"
+          src={`${import.meta.env.BASE_URL}images/christmas-tree.png`}
+          alt=""
+        />
+      </div>
       <div className="container">
         <div className="foot-top">
           <Link to="/" className="logo">
@@ -713,7 +746,7 @@ function Snowfall() {
 
   return (
     <div className="snowfall" aria-hidden="true">
-      {Array.from({ length: 24 }, (_, index) => (
+      {Array.from({ length: 38 }, (_, index) => (
         <img
           className="falling-snowflake"
           src={`${import.meta.env.BASE_URL}images/snowflake.png`}

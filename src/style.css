@@ -156,18 +156,20 @@
 .winter-ridge{
   filter:drop-shadow(0 2px 2px #79b8e8);
 }
-.winter-branch{
-  fill:none;
-  stroke:#356f51;
-  stroke-width:3;
-  stroke-linecap:round;
-  filter:drop-shadow(0 3px 2px #1f4e3b88);
+.winter-ornaments g{
+  filter:drop-shadow(0 3px 3px #1c3d5266);
   transform-origin:center;
-  animation:branch-sway 4.2s ease-in-out infinite alternate;
+  animation:ornament-sway 3.6s ease-in-out infinite alternate;
 }
-@keyframes branch-sway{
-  0%{transform:translate(58px,22px) rotate(-8deg)}
-  100%{transform:translate(58px,24px) rotate(-5deg)}
+.winter-ornaments g:nth-child(2n){animation-delay:-1.8s;animation-duration:4.4s}
+.winter-ornaments g line{
+  stroke:#5d6d73;
+  stroke-width:1.2;
+  vector-effect:non-scaling-stroke;
+}
+@keyframes ornament-sway{
+  0%{transform:translateY(0) rotate(-3deg)}
+  100%{transform:translateY(2px) rotate(3deg)}
 }
 @keyframes winter-sway{
   0%{transform:translateX(-2px) rotate(-.12deg)}
@@ -183,5 +185,51 @@
 @media(prefers-reduced-motion:reduce){
   .snowfall{display:none}
   .winter-header{animation:none}
-  .winter-branch{animation:none}
+  .winter-ornaments g{animation:none}
+}
+
+footer{
+  position:relative;
+  overflow:visible;
+  padding-top:96px;
+}
+.footer-winter{
+  position:absolute;
+  left:0;
+  top:-50px;
+  width:100%;
+  height:70px;
+  pointer-events:none;
+  z-index:2;
+  filter:drop-shadow(0 5px 5px #79b8e84d);
+  animation:footer-snow-sway 6s ease-in-out infinite alternate;
+}
+.footer-winter svg{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.footer-tree{
+  position:absolute;
+  left:7%;
+  bottom:-28px;
+  width:54px;
+  height:54px;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 4px #0009);
+  transform-origin:center bottom;
+  animation:footer-tree-sway 3.8s ease-in-out infinite alternate;
+}
+@keyframes footer-snow-sway{
+  0%{transform:translateX(-1px)}
+  100%{transform:translateX(1px)}
+}
+@keyframes footer-tree-sway{
+  0%{transform:rotate(-4deg) translateY(0)}
+  100%{transform:rotate(4deg) translateY(-3px)}
+}
+@media(max-width:650px){
+  footer{padding-top:80px}
+  .footer-winter{top:-42px;height:58px}
+  .footer-tree{left:4%;bottom:-24px;width:42px;height:42px}
 }
