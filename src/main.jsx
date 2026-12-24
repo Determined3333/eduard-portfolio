@@ -150,31 +150,40 @@ function Header() {
           </a>
         </nav>
       </div>
-      <div className="header-garland" aria-hidden="true">
-        <svg viewBox="0 0 1200 70" preserveAspectRatio="none">
+      <div className="winter-header" aria-hidden="true">
+        <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="winter-snow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#f8fdff" />
+              <stop offset="55%" stopColor="#dff2ff" />
+              <stop offset="100%" stopColor="#9dc8e8" />
+            </linearGradient>
+          </defs>
           <path
-            className="garland-wire"
-            d="M-20 9 C95 9 140 24 250 24 C365 24 410 8 510 8 C625 8 665 31 780 31 C895 31 935 10 1045 12 C1120 13 1170 24 1220 24"
+            className="winter-ridge"
+            d="M0 8 C35 4 65 12 98 7 C145 1 190 10 228 6 C275 1 318 11 360 7 C405 2 445 10 490 6 C538 1 580 10 622 7 C670 2 712 12 755 7 C805 1 845 10 890 6 C938 1 980 11 1022 7 C1070 2 1112 12 1155 7 C1200 2 1244 10 1288 6 C1350 0 1398 9 1440 5 L1440 0 L0 0 Z"
+            fill="url(#winter-snow)"
           />
           {[
-            [55, 11], [110, 16], [165, 21], [220, 24], [275, 21],
-            [330, 16], [385, 12], [440, 8], [495, 8], [550, 12],
-            [605, 20], [660, 27], [715, 31], [770, 31], [825, 27],
-            [880, 20], [935, 13], [990, 12], [1045, 12], [1100, 16],
-            [1155, 20],
-          ].map(([x, y], index) => (
-            <g
-              className="garland-bulb"
-              style={{ "--bulb-delay": `${index * -0.13}s` }}
+            [72, 11, 13], [148, 9, 21], [214, 10, 8], [306, 9, 18],
+            [398, 10, 25], [477, 8, 12], [566, 10, 20], [654, 9, 9],
+            [746, 11, 24], [834, 9, 14], [921, 10, 28], [1014, 9, 16],
+            [1106, 11, 22], [1198, 9, 12], [1290, 10, 26], [1378, 8, 17],
+          ].map(([x, y, height]) => (
+            <path
+              className="winter-icicle"
+              d={`M${x - 5} ${y} Q${x - 2} ${y + height * 0.45} ${x} ${y + height} Q${x + 3} ${y + height * 0.45} ${x + 5} ${y} Z`}
               key={x}
-            >
-              <line className="bulb-wire" x1={x} y1={y - 5} x2={x} y2={y + 3} />
-              <rect className="bulb-cap" x={x - 3} y={y + 1} width="6" height="5" rx="2" />
-              <circle className="bulb-glow" cx={x} cy={y + 12} r="13" />
-              <ellipse className="bulb-core" cx={x} cy={y + 11} rx="5" ry="8" />
-            </g>
+            />
           ))}
         </svg>
+        {[213, 605, 1150].map((left, index) => (
+          <span
+            className="winter-drip"
+            style={{ "--drip-left": `${left}px`, "--drip-delay": `${-index * 5}s` }}
+            key={left}
+          />
+        ))}
       </div>
     </header>
   );
@@ -716,72 +725,28 @@ function Cookies() {
   );
 }
 function Snowfall() {
-  const canvasRef = React.useRef(null);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
 
-  React.useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-
-    const canvas = canvasRef.current;
-    const context = canvas.getContext("2d");
-    let width = 0;
-    let height = 0;
-    let frameId = 0;
-    let flakes = [];
-
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-      const count = width < 650 ? 28 : 52;
-      flakes = Array.from({ length: count }, (_, index) => ({
-        x: (index * 97 + Math.random() * width) % width,
-        y: Math.random() * height,
-        radius: 1.2 + Math.random() * 2.8,
-        speed: 0.35 + Math.random() * 0.9,
-        drift: 0.25 + Math.random() * 0.55,
-        phase: Math.random() * Math.PI * 2,
-        opacity: 0.35 + Math.random() * 0.55,
-      }));
-    };
-
-    const draw = (time) => {
-      context.clearRect(0, 0, width, height);
-      flakes.forEach((flake) => {
-        flake.y += flake.speed;
-        flake.x += Math.sin(time * 0.001 + flake.phase) * flake.drift * 0.18;
-
-        if (flake.y > height + 8) {
-          flake.y = -8;
-          flake.x = Math.random() * width;
-        }
-        if (flake.x > width + 8) flake.x = -8;
-        if (flake.x < -8) flake.x = width + 8;
-
-        context.beginPath();
-        context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        context.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
-        context.fill();
-      });
-      frameId = window.requestAnimationFrame(draw);
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-    frameId = window.requestAnimationFrame(draw);
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      window.cancelAnimationFrame(frameId);
-    };
-  }, []);
-
-  return <canvas className="snowfall" ref={canvasRef} aria-hidden="true" />;
+  return (
+    <div className="snowfall" aria-hidden="true">
+      {Array.from({ length: 24 }, (_, index) => (
+        <img
+          className="falling-snowflake"
+          src={`${import.meta.env.BASE_URL}images/snowflake.png`}
+          alt=""
+          style={{
+            "--snow-left": `${(index * 41 + 7) % 100}%`,
+            "--snow-size": `${18 + (index % 5) * 7}px`,
+            "--snow-delay": `${-((index * 1.7) % 18)}s`,
+            "--snow-duration": `${12 + (index % 7) * 2.2}s`,
+            "--snow-drift": `${-70 + (index % 9) * 18}px`,
+            "--snow-opacity": `${0.45 + (index % 4) * 0.12}`,
+          }}
+          key={index}
+        />
+      ))}
+    </div>
+  );
 }
 function RevealEffects() {
   React.useEffect(() => {
