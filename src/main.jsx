@@ -150,12 +150,39 @@ function Header() {
           </a>
         </nav>
       </div>
-      <img
-        className="header-garland"
-        src={`${import.meta.env.BASE_URL}images/header-garland.png`}
-        alt=""
-        aria-hidden="true"
-      />
+      <div className="header-garland" aria-hidden="true">
+        <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+          <path
+            className="garland-wire"
+            d="M0 10 C160 10 180 29 330 29 C500 29 510 8 660 8 C820 8 840 27 1000 27 C1080 27 1140 12 1200 12"
+          />
+          {[
+            [90, 17, "#d7ff62"],
+            [175, 23, "#ff6b68"],
+            [260, 29, "#69a9ff"],
+            [345, 29, "#ffd166"],
+            [430, 23, "#bd79ff"],
+            [515, 14, "#70e1a1"],
+            [600, 8, "#ff7ab8"],
+            [685, 9, "#ffd166"],
+            [770, 16, "#69a9ff"],
+            [855, 24, "#d7ff62"],
+            [940, 28, "#ff6b68"],
+            [1025, 21, "#bd79ff"],
+            [1110, 14, "#70e1a1"],
+          ].map(([x, y, color], index) => (
+            <g
+              className="garland-bulb"
+              style={{ "--bulb-delay": `${index * -0.13}s` }}
+              key={x}
+            >
+              <line className="bulb-cap" x1={x} y1={y - 7} x2={x} y2={y} />
+              <circle className="bulb-glow" cx={x} cy={y + 4} r="12" fill={color} />
+              <circle className="bulb-core" cx={x} cy={y + 4} r="6" fill={color} />
+            </g>
+          ))}
+        </svg>
+      </div>
     </header>
   );
 }

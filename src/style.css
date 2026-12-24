@@ -110,31 +110,61 @@
 .header-garland{
   position:absolute;
   left:0;
-  bottom:-30px;
+  bottom:-28px;
   width:100%;
-  height:38px;
+  height:44px;
   z-index:11;
-  object-fit:fill;
-  object-position:center bottom;
   transform-origin:center bottom;
   pointer-events:none;
-  filter:drop-shadow(0 4px 4px #0008);
-  transition:filter .25s ease,transform .25s ease;
+  filter:drop-shadow(0 5px 4px #0009);
+  animation:garland-sway 3.2s ease-in-out infinite alternate;
 }
-.header:hover .header-garland{
-  animation:garland-sway .8s ease-in-out infinite alternate;
-  filter:drop-shadow(0 5px 5px #000b) brightness(1.12);
+.header-garland svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.garland-wire{
+  fill:none;
+  stroke:#101216;
+  stroke-width:3;
+  vector-effect:non-scaling-stroke;
+}
+.bulb-cap{
+  stroke:#4b4d43;
+  stroke-width:3;
+  vector-effect:non-scaling-stroke;
+}
+.bulb-glow{
+  opacity:.22;
+  transform-origin:center;
+  animation:garland-glow 1.8s ease-in-out var(--bulb-delay) infinite alternate;
+}
+.bulb-core{
+  filter:drop-shadow(0 0 4px currentColor);
+  transform-origin:center;
+  animation:garland-pulse 1.8s ease-in-out var(--bulb-delay) infinite alternate;
 }
 @keyframes garland-sway{
-  0%{transform:translateY(0) skewX(-.35deg)}
-  100%{transform:translateY(3px) skewX(.35deg)}
+  0%{transform:translateY(0) rotate(-.35deg)}
+  100%{transform:translateY(4px) rotate(.35deg)}
+}
+@keyframes garland-glow{
+  0%{opacity:.12;transform:scale(.82)}
+  100%{opacity:.58;transform:scale(1.25)}
+}
+@keyframes garland-pulse{
+  0%{opacity:.72;filter:brightness(.82) drop-shadow(0 0 2px currentColor)}
+  100%{opacity:1;filter:brightness(1.18) drop-shadow(0 0 7px currentColor)}
 }
 @media(max-width:650px){
   .snowfall{opacity:.68}
   .logo-christmas{width:30px;height:30px;right:-27px;top:-9px}
-  .header-garland{bottom:-24px;height:30px}
+  .header-garland{bottom:-22px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){
   .snowfall{display:none}
-  .header:hover .header-garland{animation:none}
+  .header-garland{animation:none}
+  .bulb-glow,.bulb-core{animation:none}
 }
