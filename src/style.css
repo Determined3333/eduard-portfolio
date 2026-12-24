@@ -162,18 +162,9 @@
 .winter-ridge{
   filter:drop-shadow(0 2px 2px #79b8e8);
 }
-.winter-ornaments g{
-  filter:drop-shadow(0 3px 3px #1c3d5266);
-  transform-origin:center;
-}
-.winter-ornaments g line{
-  stroke:#5d6d73;
-  stroke-width:1.2;
-  vector-effect:non-scaling-stroke;
-}
-@keyframes ornament-sway{
-  0%{transform:translateY(0) rotate(-3deg)}
-  100%{transform:translateY(2px) rotate(3deg)}
+.winter-real-balls{
+  filter:drop-shadow(0 5px 5px #0008);
+  opacity:.96;
 }
 @keyframes winter-sway{
   0%{transform:translateX(-2px) rotate(-.12deg)}
