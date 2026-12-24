@@ -164,26 +164,16 @@ function Header() {
             d="M0 8 C35 4 65 12 98 7 C145 1 190 10 228 6 C275 1 318 11 360 7 C405 2 445 10 490 6 C538 1 580 10 622 7 C670 2 712 12 755 7 C805 1 845 10 890 6 C938 1 980 11 1022 7 C1070 2 1112 12 1155 7 C1200 2 1244 10 1288 6 C1350 0 1398 9 1440 5 L1440 0 L0 0 Z"
             fill="url(#winter-snow)"
           />
-          {[
-            [72, 11, 13], [148, 9, 21], [214, 10, 8], [306, 9, 18],
-            [398, 10, 25], [477, 8, 12], [566, 10, 20], [654, 9, 9],
-            [746, 11, 24], [834, 9, 14], [921, 10, 28], [1014, 9, 16],
-            [1106, 11, 22], [1198, 9, 12], [1290, 10, 26], [1378, 8, 17],
-          ].map(([x, y, height]) => (
-            <path
-              className="winter-icicle"
-              d={`M${x - 5} ${y} Q${x - 2} ${y + height * 0.45} ${x} ${y + height} Q${x + 3} ${y + height * 0.45} ${x + 5} ${y} Z`}
-              key={x}
-            />
-          ))}
+          <g className="winter-branch" transform="translate(58 22) rotate(-8)">
+            <path d="M0 5 C28 1 48 -3 76 -15" />
+            {[
+              [12, 3, -19], [22, 1, 18], [34, -1, -20],
+              [46, -4, 19], [58, -7, -21], [69, -11, 16],
+            ].map(([x, y, needle]) => (
+              <path d={`M${x} ${y} l${needle * 0.45} ${needle < 0 ? -12 : -10}`} key={x} />
+            ))}
+          </g>
         </svg>
-        {[213, 605, 1150].map((left, index) => (
-          <span
-            className="winter-drip"
-            style={{ "--drip-left": `${left}px`, "--drip-delay": `${-index * 5}s` }}
-            key={left}
-          />
-        ))}
       </div>
     </header>
   );
@@ -195,12 +185,6 @@ function Footer() {
         <div className="foot-top">
           <Link to="/" className="logo">
             ED<span>.</span>
-            <img
-              className="footer-santa-hat"
-              src={`${import.meta.env.BASE_URL}images/santa-hat.png`}
-              alt=""
-              aria-hidden="true"
-            />
           </Link>
           <p>
             Разрабатываю цифровые решения
@@ -736,7 +720,7 @@ function Snowfall() {
           alt=""
           style={{
             "--snow-left": `${(index * 41 + 7) % 100}%`,
-            "--snow-size": `${18 + (index % 5) * 7}px`,
+            "--snow-size": `${10 + (index % 5) * 3}px`,
             "--snow-delay": `${-((index * 1.7) % 18)}s`,
             "--snow-duration": `${12 + (index % 7) * 2.2}s`,
             "--snow-drift": `${-70 + (index % 9) * 18}px`,
