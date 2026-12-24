@@ -188,26 +188,26 @@ footer{
 .footer-winter{
   position:absolute;
   left:0;
-  top:-50px;
+  top:-72px;
   width:100%;
-  height:70px;
+  height:112px;
   pointer-events:none;
   z-index:2;
   filter:drop-shadow(0 5px 5px #79b8e84d);
   animation:footer-snow-sway 6s ease-in-out infinite alternate;
 }
 .footer-winter svg{
-  display:block;
+  display:none;
   width:100%;
   height:100%;
 }
 .footer-icicles{
   position:absolute;
-  left:-1%;
-  top:-76px;
-  width:102%;
-  height:106px;
-  object-fit:contain;
+  left:-4%;
+  top:-4px;
+  width:108%;
+  height:112px;
+  object-fit:fill;
   object-position:center top;
   filter:drop-shadow(0 5px 5px #0008);
   transform-origin:center top;
@@ -223,6 +223,6 @@ footer{
 }
 @media(max-width:650px){
   footer{padding-top:80px}
-  .footer-winter{top:-42px;height:58px}
-  .footer-icicles{left:-2%;top:-54px;width:104%;height:82px}
+  .footer-winter{top:-62px;height:96px}
+  .footer-icicles{left:-7%;top:-2px;width:114%;height:96px}
 }
