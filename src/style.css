@@ -162,9 +162,9 @@
 .winter-ridge{
   filter:drop-shadow(0 2px 2px #79b8e8);
 }
-.winter-real-balls{
-  filter:drop-shadow(0 5px 5px #0008);
-  opacity:.96;
+.header-branch-balls{
+  opacity:.98;
+  filter:drop-shadow(0 5px 5px #0007);
 }
 @keyframes winter-sway{
   0%{transform:translateX(-2px) rotate(-.12deg)}
@@ -206,10 +206,10 @@ footer{
 }
 .footer-tangerines{
   position:absolute;
-  left:5%;
-  bottom:-24px;
-  width:96px;
-  height:96px;
+  left:4%;
+  bottom:-20px;
+  width:112px;
+  height:112px;
   object-fit:contain;
   filter:drop-shadow(0 4px 4px #0009);
   transform-origin:center bottom;
@@ -226,5 +226,6 @@ footer{
 @media(max-width:650px){
   footer{padding-top:80px}
   .footer-winter{top:-42px;height:58px}
-  .footer-tangerines{left:3%;bottom:-18px;width:74px;height:74px}
+  .footer-tangerines{left:2%;bottom:-14px;width:86px;height:86px}
+  .header-branch-balls{display:block}
 }

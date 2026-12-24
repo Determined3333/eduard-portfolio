@@ -165,21 +165,21 @@ function Header() {
             fill="url(#winter-snow)"
           />
           <image
-            className="winter-real-balls"
-            href={`${import.meta.env.BASE_URL}images/real-christmas-balls.png`}
-            x="110"
-            y="-8"
-            width="310"
-            height="155"
+            className="header-branch-balls"
+            href={`${import.meta.env.BASE_URL}images/header-branch-balls.png`}
+            x="-140"
+            y="-25"
+            width="740"
+            height="260"
             preserveAspectRatio="xMidYMid meet"
           />
           <image
-            className="winter-real-balls"
-            href={`${import.meta.env.BASE_URL}images/real-christmas-balls.png`}
-            x="1020"
-            y="-8"
-            width="310"
-            height="155"
+            className="header-branch-balls"
+            href={`${import.meta.env.BASE_URL}images/header-branch-balls.png`}
+            x="840"
+            y="-25"
+            width="740"
+            height="260"
             preserveAspectRatio="xMidYMid meet"
           />
         </svg>
@@ -212,7 +212,7 @@ function Footer() {
         </svg>
         <img
           className="footer-tangerines"
-          src={`${import.meta.env.BASE_URL}images/tangerines.png`}
+          src={`${import.meta.env.BASE_URL}images/footer-tangerines.png`}
           alt=""
         />
       </div>
