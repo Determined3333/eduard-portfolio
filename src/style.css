@@ -104,6 +104,18 @@
   pointer-events:none;
   filter:drop-shadow(0 3px 5px #0008);
 }
+.footer-santa-hat{
+  position:absolute;
+  width:52px;
+  height:52px;
+  right:-43px;
+  top:-17px;
+  object-fit:contain;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 4px #0008);
+  transform:rotate(-12deg);
+  transform-origin:center bottom;
+}
 .header{
   overflow:visible;
 }
@@ -144,36 +156,28 @@
 }
 .bulb-glow{
   fill:#ffe09a;
-  opacity:.18;
+  opacity:.38;
   transform-origin:center;
-  animation:garland-glow 2.6s ease-in-out var(--bulb-delay) infinite alternate;
+  filter:drop-shadow(0 0 5px #ffe29a);
 }
 .bulb-core{
   fill:#fff3bd;
   stroke:#ffdda0;
   stroke-width:.8;
   transform-origin:center;
-  animation:garland-pulse 2.6s ease-in-out var(--bulb-delay) infinite alternate;
+  filter:drop-shadow(0 0 5px #ffe29a);
 }
 @keyframes garland-sway{
   0%{transform:translateY(0) rotate(-.18deg)}
   100%{transform:translateY(2px) rotate(.18deg)}
 }
-@keyframes garland-glow{
-  0%{opacity:.12;transform:scale(.72)}
-  100%{opacity:.52;transform:scale(1.12)}
-}
-@keyframes garland-pulse{
-  0%{opacity:.68;filter:brightness(.88) drop-shadow(0 0 2px #ffd98a)}
-  100%{opacity:1;filter:brightness(1.15) drop-shadow(0 0 8px #ffe29a)}
-}
 @media(max-width:650px){
   .snowfall{opacity:.68}
   .logo-christmas{width:30px;height:30px;right:-27px;top:-9px}
+  .footer-santa-hat{width:44px;height:44px;right:-36px;top:-14px}
   .header-garland{bottom:-22px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){
   .snowfall{display:none}
   .header-garland{animation:none}
-  .bulb-glow,.bulb-core{animation:none}
 }

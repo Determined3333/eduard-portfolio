@@ -187,8 +187,8 @@ function Footer() {
           <Link to="/" className="logo">
             ED<span>.</span>
             <img
-              className="logo-christmas"
-              src={`${import.meta.env.BASE_URL}images/christmas-tree.png`}
+              className="footer-santa-hat"
+              src={`${import.meta.env.BASE_URL}images/santa-hat.png`}
               alt=""
               aria-hidden="true"
             />
