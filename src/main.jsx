@@ -164,24 +164,6 @@ function Header() {
             d="M0 8 C35 4 65 12 98 7 C145 1 190 10 228 6 C275 1 318 11 360 7 C405 2 445 10 490 6 C538 1 580 10 622 7 C670 2 712 12 755 7 C805 1 845 10 890 6 C938 1 980 11 1022 7 C1070 2 1112 12 1155 7 C1200 2 1244 10 1288 6 C1350 0 1398 9 1440 5 L1440 0 L0 0 Z"
             fill="url(#winter-snow)"
           />
-          <image
-            className="header-branch-balls"
-            href={`${import.meta.env.BASE_URL}images/header-branch-balls.png`}
-            x="-140"
-            y="-25"
-            width="740"
-            height="260"
-            preserveAspectRatio="xMidYMid meet"
-          />
-          <image
-            className="header-branch-balls"
-            href={`${import.meta.env.BASE_URL}images/header-branch-balls.png`}
-            x="840"
-            y="-25"
-            width="740"
-            height="260"
-            preserveAspectRatio="xMidYMid meet"
-          />
         </svg>
       </div>
     </header>
@@ -211,8 +193,8 @@ function Footer() {
           />
         </svg>
         <img
-          className="footer-tangerines"
-          src={`${import.meta.env.BASE_URL}images/footer-tangerines.png`}
+          className="footer-icicles"
+          src={`${import.meta.env.BASE_URL}images/footer-icicles.png`}
           alt=""
         />
       </div>
