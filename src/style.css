@@ -79,6 +79,15 @@
 }
 
 /* Gentle New Year decoration. */
+html,body,#root{
+  max-width:100%;
+  overflow-x:hidden;
+  overflow-x:clip;
+}
+body{
+  min-width:0;
+  position:relative;
+}
 .snowfall{
   position:fixed;
   inset:0;
