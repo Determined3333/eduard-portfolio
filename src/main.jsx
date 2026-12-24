@@ -193,8 +193,8 @@ function Footer() {
           />
         </svg>
         <img
-          className="footer-icicles"
-          src={`${import.meta.env.BASE_URL}images/footer-icicles.png`}
+          className="footer-christmas-tree"
+          src={`${import.meta.env.BASE_URL}images/footer-christmas-tree.png`}
           alt=""
         />
       </div>

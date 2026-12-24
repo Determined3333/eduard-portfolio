@@ -177,7 +177,7 @@
   .snowfall{display:none}
   .winter-header{animation:none}
   .logo-christmas{animation:none}
-  .footer-icicles{animation:none}
+  .footer-christmas-tree{animation:none}
 }
 
 footer{
@@ -197,32 +197,32 @@ footer{
   animation:footer-snow-sway 6s ease-in-out infinite alternate;
 }
 .footer-winter svg{
-  display:none;
+  display:block;
   width:100%;
   height:100%;
 }
-.footer-icicles{
+.footer-christmas-tree{
   position:absolute;
-  left:-4%;
-  top:-4px;
-  width:108%;
-  height:112px;
+  left:4%;
+  bottom:-18px;
+  width:150px;
+  height:150px;
   object-fit:fill;
-  object-position:center top;
+  object-position:center bottom;
   filter:drop-shadow(0 5px 5px #0008);
   transform-origin:center top;
-  animation:footer-icicles-sway 5.8s ease-in-out infinite alternate;
+  animation:footer-tree-sway 4.2s ease-in-out infinite alternate;
 }
 @keyframes footer-snow-sway{
   0%{transform:translateX(-1px)}
   100%{transform:translateX(1px)}
 }
-@keyframes footer-icicles-sway{
-  0%{transform:translateX(-2px) rotate(-.15deg)}
-  100%{transform:translateX(2px) rotate(.15deg)}
+@keyframes footer-tree-sway{
+  0%{transform:rotate(-2deg) translateY(0)}
+  100%{transform:rotate(2deg) translateY(-3px)}
 }
 @media(max-width:650px){
   footer{padding-top:80px}
   .footer-winter{top:-62px;height:96px}
-  .footer-icicles{left:-7%;top:-2px;width:114%;height:96px}
+  .footer-christmas-tree{left:2%;bottom:-14px;width:112px;height:112px}
 }
