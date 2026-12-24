@@ -118,6 +118,9 @@ function Header() {
       <div className="container nav">
         <Link to="/" className="logo" onClick={() => setOpen(false)}>
           ED<span>.</span>
+          <span className="logo-snow" aria-hidden="true">
+            <Asterisk size={13} strokeWidth={2.2} />
+          </span>
         </Link>
         <button
           className="menu"
@@ -154,6 +157,9 @@ function Footer() {
         <div className="foot-top">
           <Link to="/" className="logo">
             ED<span>.</span>
+            <span className="logo-snow" aria-hidden="true">
+              <Asterisk size={13} strokeWidth={2.2} />
+            </span>
           </Link>
           <p>
             Разрабатываю цифровые решения
@@ -677,6 +683,74 @@ function Cookies() {
     </Legal>
   );
 }
+function Snowfall() {
+  const canvasRef = React.useRef(null);
+
+  React.useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const canvas = canvasRef.current;
+    const context = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let frameId = 0;
+    let flakes = [];
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const count = width < 650 ? 28 : 52;
+      flakes = Array.from({ length: count }, (_, index) => ({
+        x: (index * 97 + Math.random() * width) % width,
+        y: Math.random() * height,
+        radius: 1.2 + Math.random() * 2.8,
+        speed: 0.35 + Math.random() * 0.9,
+        drift: 0.25 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        opacity: 0.35 + Math.random() * 0.55,
+      }));
+    };
+
+    const draw = (time) => {
+      context.clearRect(0, 0, width, height);
+      flakes.forEach((flake) => {
+        flake.y += flake.speed;
+        flake.x += Math.sin(time * 0.001 + flake.phase) * flake.drift * 0.18;
+
+        if (flake.y > height + 8) {
+          flake.y = -8;
+          flake.x = Math.random() * width;
+        }
+        if (flake.x > width + 8) flake.x = -8;
+        if (flake.x < -8) flake.x = width + 8;
+
+        context.beginPath();
+        context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+        context.fill();
+      });
+      frameId = window.requestAnimationFrame(draw);
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+    frameId = window.requestAnimationFrame(draw);
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      window.cancelAnimationFrame(frameId);
+    };
+  }, []);
+
+  return <canvas className="snowfall" ref={canvasRef} aria-hidden="true" />;
+}
 function RevealEffects() {
   React.useEffect(() => {
     const nodes = [
@@ -703,6 +777,7 @@ function RevealEffects() {
 function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <Snowfall />
       <RevealEffects />
       <Routes>
         <Route path="/" element={<Home />} />
